@@ -1,0 +1,16 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  win:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrystalOptimizer
+          path: |
+            build/Release/CrystalOptimizer.dll
+            build/Release/Injector.exe
+            build/Release/crystal_optimizer.ini
