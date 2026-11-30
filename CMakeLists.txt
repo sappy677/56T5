@@ -13,11 +13,11 @@ FetchContent_Declare(minhook
 FetchContent_MakeAvailable(minhook)
 
 add_library(CrystalOptimizer SHARED
-    src/dllmain.cpp
-    src/Config.cpp
-    src/Memory.cpp
-    src/Log.cpp)
-target_include_directories(CrystalOptimizer PRIVATE src)
+    dllmain.cpp
+    Config.cpp
+    Memory.cpp
+    Log.cpp)
+target_include_directories(CrystalOptimizer PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(CrystalOptimizer PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 target_link_libraries(CrystalOptimizer PRIVATE minhook)
 if(MSVC)
@@ -25,7 +25,7 @@ if(MSVC)
 endif()
 set_target_properties(CrystalOptimizer PROPERTIES OUTPUT_NAME "CrystalOptimizer")
 
-add_executable(Injector src/injector.cpp)
+add_executable(Injector injector.cpp)
 target_compile_definitions(Injector PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 if(MSVC)
     target_compile_options(Injector PRIVATE /W4 /permissive- /EHsc)
